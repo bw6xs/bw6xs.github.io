@@ -1,0 +1,52 @@
+/* Only the pieces Bootstrap/sandstone doesn't already style. Colors are
+   pulled from Bootstrap's own theme variables (--bs-primary, --bs-success,
+   etc.) rather than hardcoded, so this stays in sync automatically if the
+   dashboard's theme ever changes. */
+
+.card{
+  border-radius:.5rem;
+  padding:1.4rem;
+  display:flex; flex-direction:column; gap:.9rem;
+  margin-bottom:1.25rem;
+}
+label{
+  font-size:.8rem; font-weight:600; letter-spacing:.02em;
+  color:var(--bs-secondary-color, var(--bs-secondary));
+  text-transform:uppercase;
+}
+.row{display:flex; gap:.6rem; flex-wrap:wrap}
+.row input[type=text]{flex:1; min-width:200px}
+.hint{font-size:.82rem; color:var(--bs-secondary-color, var(--bs-secondary)); margin-bottom:0}
+
+.result{
+  border-radius:.5rem; padding:1rem 1.1rem;
+  display:none; flex-direction:column; gap:.35rem;
+}
+.result.show{display:flex}
+.result.found{background:var(--bs-success-bg-subtle, #eaf4dd); color:var(--bs-success-text-emphasis, var(--bs-success))}
+.result.near{background:var(--bs-warning-bg-subtle, #fdf0e4); color:var(--bs-warning-text-emphasis, var(--bs-warning))}
+.result.miss{background:var(--bs-secondary-bg-subtle, #efeeec); color:var(--bs-secondary-text-emphasis, var(--bs-secondary))}
+.result .headline{font-weight:700; font-size:1rem}
+.result .detail{font-size:.9rem; line-height:1.5; color:var(--bs-body-color); opacity:.92}
+.suggestions{list-style:none; margin:.3rem 0 0; padding:0; display:flex; flex-direction:column; gap:.15rem}
+.suggestions li{font-size:.85rem; color:var(--bs-secondary-color, var(--bs-secondary))}
+
+.maps{display:grid; grid-template-columns:1fr 1fr; gap:.9rem; margin-bottom:1.25rem}
+.mapcard{
+  border:1px solid var(--bs-border-color); border-radius:.5rem;
+  padding:.9rem; text-align:center; display:flex; flex-direction:column; gap:.5rem; min-width:0;
+}
+.mapcard svg{width:100%; height:auto; display:block}
+.mapcard .tractname{font-size:.82rem; font-weight:700; letter-spacing:.01em}
+.tract-shape{
+  fill:var(--bs-tertiary-bg, var(--bs-light)); stroke:var(--bs-border-color); stroke-width:3;
+  transition:fill .25s, stroke .25s;
+}
+.mapcard.lit .tract-shape{fill:var(--bs-success-bg-subtle, #eaf4dd); stroke:var(--bs-success)}
+.mapcard.lit .tractname{color:var(--bs-success)}
+
+@media (max-width:420px){
+  .maps{grid-template-columns:1fr}
+  .row{flex-direction:column}
+  .row button{width:100%}
+}
